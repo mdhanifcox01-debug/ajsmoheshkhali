@@ -1,0 +1,136 @@
+/* ===== Explore Page Only CSS ===== */
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) !important; /* !important diye force korlam */
+  gap: 12px; 
+  padding: 16px; 
+  margin-top: 20px;
+  box-sizing: border-box;
+}
+
+.explore-card {
+  background: #ffffff;
+  padding: 16px 8px;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #111;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.explore-card .icon { font-size: 28px; }
+.explore-card span { font-size: 14px; font-weight: 600; }
+
+/* Coming Soon Button */
+.explore-card.disabled {
+  opacity: 0.5;
+  pointer-events: none; 
+}
+/* Explore Page Title - 1 Line Version */
+.explore-title {
+  text-align: center;
+  font-size: 15px;      /* 18px theke 15px korlam */
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 20px 8px 10px 8px; /* Dan-Bam margin komalam */
+  line-height: 1.2;
+  white-space: nowrap;  /* Eita main: Line break off kore dilo */
+  overflow: hidden;     /* Jodi na dhore tahole ... dekhabe */
+  text-overflow: ellipsis;
+}
+/* ===== English Table Design ===== */
+.table-header {
+  background: #60a5fa;
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  margin: -20px -16px 10px -16px;
+}
+.page-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 16px 0;
+  color: #222;
+}
+.word-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 80px;
+}
+.word-table td {
+  border: 1.5px solid #000;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+.word-table tr td:nth-child(1) { width: 33%; }
+.word-table tr td:nth-child(2) { width: 33%; }
+.word-table tr td:nth-child(3) { width: 34%; }
+.add-more-table {
+  text-align: center;
+  margin: 20px 0 80px 0;
+  padding: 12px;
+  border: 2px dashed #60a5fa;
+  border-radius: 8px;
+  color: #1e40af;
+  font-weight: 600;
+  font-size: 14px;
+}
+/* ===== Arabic Table Design - 4 Column ===== */
+.table-header-ar {
+  background: #60a5fa; /* Pic er moto Nil */
+  color: #000;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  margin: -20px -16px 10px -16px;
+}
+
+.word-table-ar {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 80px;
+}
+.word-table-ar td {
+  border: 1.5px solid #000;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  height: 55px; /* Khali row lomba hobe */
+}
+.word-table-ar tr td:nth-child(1) { width: 25%; } /* Bangla */
+.word-table-ar tr td:nth-child(2) { width: 25%; } /* Pron */
+.word-table-ar tr td:nth-child(3) { width: 25%; font-family: 'Amiri', serif; font-size: 20px; } /* Arabic */
+.word-table-ar tr td:nth-child(4) { width: 25%; } /* English */
+/* ===== Coming Soon Button Design ===== */
+.explore-card.coming-soon {
+  background: #f1f5f9; /* Halka Ash */
+  border: 2px dashed #94a3b8;
+  color: #64748b;
+  cursor: not-allowed;
+  position: relative;
+  opacity: 0.7;
+}
+.explore-card.coming-soon:hover {
+  transform: none; /* Hover korbe na */
+}
+.explore-card.coming-soon small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ef4444; /* Lal Coming Soon */
+  margin-top: 4px;
+}
+.explore-card.coming-soon .icon {
+  filter: grayscale(1); /* Icon Black-White */
+}

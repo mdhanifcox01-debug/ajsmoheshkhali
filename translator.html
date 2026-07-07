@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Translation</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <style> 
+    body{padding-bottom:70px; background:#f8fafc;}
+   .trans-box { background:#fff; padding:20px; border-radius:16px; margin:15px; box-shadow:0 2px 10px #0001; }
+   .lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
+   .lang-select { flex:1; padding:10px; font-size:15px; border-radius:10px; border:1px solid #ddd; font-weight:600; }
+   .swap-btn { background:#e2e8f0; border:none; font-size:20px; padding:8px 12px; border-radius:50%; cursor:pointer; }
+   .trans-box textarea { width:100%; height:120px; padding:12px; font-size:16px; border-radius:10px; border:1px solid #ddd; font-family: 'SolaimanLipi', sans-serif; resize: none; }
+   #output { margin-top:10px; padding:12px; background:#f1f5f9; border-radius:10px; min-height:120px; font-size:16px; }
+   .copy-btn { width:100%; padding:12px; margin-top:15px; font-size:16px; border-radius:10px; border:none; background:#2563eb; color:#fff; font-weight:700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">অভিযাত্রিক যুব সংঘ মহেশখালী</header>
+  <main class="container">
+    <h2 style="text-align:center;">🌐 Google Translator</h2>
+    <div class="trans-box">
+      
+      <!-- Vasa Select Row -->
+      <div class="lang-row">
+        <select id="fromLang" class="lang-select" onchange="translateText()"></select>
+        <button class="swap-btn" onclick="swapLang()">⇄</button>
+        <select id="toLang" class="lang-select" onchange="translateText()"></select>
+      </div>
+
+      <!-- Input -->
+      <textarea id="inputText" placeholder="লিখতে শুরু করুন..." oninput="translateText()"></textarea>
+      
+      <!-- Output -->
+      <div id="output">অনুবাদ এখানে আসবে...</div>
+
+      <button class="copy-btn" onclick="copyText()">📋 Copy Result</button>
+    </div>
+  </main>
+
+  <script>
+    // 100+ vasar list. Google er code
+    const languages = {
+      "bn": "Bangla",
+      "en": "English",
+      "ar": "Arabic",
+      "ur": "Urdu",
+      "zh": "Chinese",
+      "ja": "Japanese",
+      "hi": "Hindi",
+      "es": "Spanish",
+      "fr": "French",
+      "de": "German",
+      "ru": "Russian",
+      "tr": "Turkish",
+      "ko": "Korean",
+      "it": "Italian",
+      "pt": "Portuguese",
+      "id": "indonesian"
+      // aro lagle ekhane add koro
+    };
+
+    // Dropdown fill kora
+    const fromSel = document.getElementById('fromLang');
+    const toSel = document.getElementById('toLang');
+    for(let code in languages){
+      fromSel.innerHTML += `<option value="${code}">${languages[code]}</option>`;
+      toSel.innerHTML += `<option value="${code}">${languages[code]}</option>`;
+    }
+    fromSel.value = "bn"; // Default Bangla
+    toSel.value = "en"; // Default English
+
+    let timer;
+    async function translateText(){
+      clearTimeout(timer);
+      let text = document.getElementById('inputText').value.trim();
+      let from = fromSel.value;
+      let to = toSel.value;
+      if(text == "") { document.getElementById('output').innerText = "অনুবাদ এখানে আসবে..."; return; }
+
+      document.getElementById('output').innerText = "Translating...";
+
+      // 0.5 sec por call korbe. Lekha theme gele
+      timer = setTimeout(async () => {
+        let url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
+        let res = await fetch(url);
+        let data = await res.json();
+        document.getElementById('output').innerText = data.responseData.translatedText;
+      }, 500);
+    }
+
+    function swapLang(){
+      let temp = fromSel.value;
+      fromSel.value = toSel.value;
+      toSel.value = temp;
+      translateText();
+    }
+
+    function copyText(){
+      navigator.clipboard.writeText(document.getElementById('output').innerText);
+      alert("Copied!");
+    }
+  </script>
+</body>
+</html>

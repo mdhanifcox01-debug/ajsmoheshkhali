@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সদস্য প্রোফাইল</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <style>
+        body {background: #f1f5f9; font-family: 'SolaimanLipi'; margin:0; color:#0f172a;}
+       .topbar {background: #161b22; color:#fff; padding:12px 15px; display:flex; align-items:center; gap:12px; position:sticky; top:0;}
+       .topbar h1 {font-size:17px; margin:0; font-weight:700;}
+       .back-btn {color:#fff; text-decoration:none; font-size:18px;}
+       .profile-container {padding: 20px; max-width:500px; margin:0 auto;}
+       .profile-card {background:#fff; border-radius:16px; padding:25px 20px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.08);}
+       .profile-avatar {width:120px; height:120px; border-radius:50%; border:4px solid #22c55e; margin:0 auto 15px; background-size:cover; background-position:center; background-color:#e2e8f0;}
+       .profile-name {font-size:22px; font-weight:700; margin:0 0 20px 0;}
+       .profile-info-grid {display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;}
+       .info-box {background:#f8fafc; padding:12px; border-radius:10px; text-align:left;}
+       .info-box.label {font-size:12px; color:#64748b; display:block; margin-bottom:3px;}
+       .info-box.value {font-size:14px; font-weight:600; color:#0f172a;}
+       .call-big-btn {display:flex; align-items:center; justify-content:center; gap:8px; background:#22c55e; color:#fff; padding:14px; border-radius:12px; text-decoration:none; font-size:16px; font-weight:700;}
+       .call-big-btn:hover {background:#16a34a;}
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="menu.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+        <h1>সদস্য প্রোফাইল</h1>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-card">
+            <div class="profile-avatar" id="profileImg"></div>
+            <h2 class="profile-name" id="profileName">লোড হচ্ছে...</h2>
+
+            <div class="profile-info-grid">
+                <div class="info-box">
+                    <span class="label">মোবাইল</span>
+                    <span class="value" id="profilePhone">-</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">সদস্য আইডি</span>
+                    <span class="value" id="profileID">-</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">ঠিকানা</span>
+                    <span class="value" id="profileAddress">-</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">পদবী</span>
+                    <span class="value" id="profileDesignation">-</span>
+                </div>
+            </div>
+
+            <a href="#" id="callBtn" class="call-big-btn">
+                <i class="fa-solid fa-phone"></i> কল করুন
+            </a>
+        </div>
+    </div>
+
+<script>
+// === SOB MEMBER ER DATA EKHARE ===
+const members = {
+    // === 1. STHAYI PORISHOD ===
+    "MozammelHaque": {name: "মোজাম্মেল হক", desig: "চেয়ারম্যান, স্হায়ী পরিষদ", phone: "01871099808", id: "S001000", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/jvFJ9RfM/image.png", bio: "প্রতিষ্ঠাতা চেয়ারম্যান"},
+    "NazmulHasanBabu1": {name: "নাজমুল হাসান বাবু", desig: "পরিচালক (সদস্য, স্হায়ী পরিষদ)", phone: "01843821036", id: "S001100", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/M5pYcjBd/image.png", bio: "সক্রিয় সদস্য"},
+    "AbdullahAlMasud1": {name: "হাফেজ মাওঃ আব্দুল্লাহ আল মাসুদ", desig: "পরিচালক (সদস্য, স্হায়ী পরিষদ)", phone: "01858344260", id: "S001200", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/gMwrLyng/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "AbuHanifa": {name: "মোহাম্মদ আবু হানিফা", desig: "পরিচালক (সদস্য, স্হায়ী পরিষদ)", phone: "+966574060531", id: "S001300", address: "সৌদি আরব", img: "https://i.ibb.co/0j06N1Lx/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "Hizbullah1": {name: "হাফেজ মাওলানা হিজবুল্লাহ", desig: "পরিচালক (সদস্য, স্হায়ী পরিষদ)", phone: "01884275448", id: "S001400", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/j0X0b0g/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "Atauallah1": {name: "মাওলানা মোঃ আতাউল্লাহ", desig: "পরিচালক (সদস্য, স্হায়ী পরিষদ)", phone: "01845197923", id: "S001500", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/pvvFqHd2/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "DrSaifulIslam": {name: "ডা: মোঃ সাইফুল ইসলাম", desig: "পরিচালক (সদস্য স্হায়ী পরিষদ)", phone: "01852456108", id: "S001600", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/PG6c87tw/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "AbdulKader1": {name: "আব্দুল কাদের", desig: "সদস্য, স্হায়ী পরিষদ", phone: "01811976084", id: "S001700", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/Rpzw5Zk5/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "KamalHossain1": {name: "কামাল হোছাইন", desig: "সদস্য, স্হায়ী পরিষদ", phone: "01830357871", id: "S001800", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/MxNnBF4X/image.png", bio: "স্হায়ী পরিষদের সদস্য"},
+    "RomanUddinRana": {name: "মোঃ রোমান উদ্দিন রানা", desig: "প্রধান নির্বাহী, (স্হায়ী পরিষদ)", phone: "01813295263", id: "S001900", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/Wvmng6wS/image.png", bio: "প্রধান নির্বাহী"},
+
+    // === 2. KARJONIRBAHI PORISHOD ===
+    "AbdulKader2": {name: "আব্দুল কাদের", desig: "সভাপতি", phone: "01811-976084", id: "E001100", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/VYVpVD9G/mage.png", bio: "সভাপতি"},
+    "KamalHossain2": {name: "কামাল হোছাইন", desig: "সাধারণ সম্পাদক", phone: "01830-357871", id: "E001101", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/MxNnBF4X/imgage.png", bio: "সাধারণ সম্পাদক"},
+    "Hizbullah2": {name: "হাফেজ মৌঃ মোহাম্মদ হিজবুল্লাহ", desig: "সাংগঠনিক সম্পাদক", phone: "01884-275448", id: "E001102", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/WWd7LH7G/image.png", bio: "সাংগঠনিক সম্পাদক"},
+    "AbdullahAlMasud2": {name: "হাফেজ মৌঃ আব্দুল্লাহ আল মাসুদ", desig: "অর্থ সম্পাদক", phone: "01858-344260", id: "E001103", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/5tZCc4X/image.png", bio: "অর্থ সম্পাদক"},
+    "Atauallah2": {name: "মৌঃ মোঃ আতাউল্লাহ", desig: "দপ্তর সম্পাদক", phone: "01845-197923", id: "E001104", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/cKyYB3NW/image.png", bio: "দপ্তর সম্পাদক"},
+    "Mikdadullah": {name: "মৌঃ মিকদাদ উল্লাহ", desig: "শিক্ষা বিষয়ক সম্পাদক", phone: "01781-557725", id: "E001105", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/Lh5V46cq/image.png", bio: "শিক্ষা বিষয়ক সম্পাদক"},
+    "DidarulIslam": {name: "মোঃ দিদারুল ইসলাম", desig: "প্রচার ও প্রকাশনা সম্পাদক", phone: "01887-223468", id: "E001106", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/Z6YNVkzk/image.png", bio: "প্রচার ও প্রকাশনা সম্পাদক"},
+    "NazmulHasanBabu2": {name: "নাজমুল হাসান বাবু", desig: "সমাজকল্যাণ বিষয়ক সম্পাদক", phone: "01843-821036", id: "E001107", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/Rk2sbKWT/image.png", bio: "সমাজকল্যাণ বিষয়ক সম্পাদক"},
+    "NazrulIslamChoton": {name: "নজরুল ইসলাম ছোটন", desig: "ক্রীড়া বিষয়ক সম্পাদক", phone: "01623-296267", id: "E001108", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/H05xbPf/image.png", bio: "ক্রীড়া বিষয়ক সম্পাদক"},
+    "Riduan": {name: "মৌঃ মোঃ রিদুয়ান", desig: "কার্যনির্বাহী সদস্য", phone: "01852-457014", id: "E001109", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/zWQJNtpG/image.png", bio: "কার্যনির্বাহী সদস্য"},
+    "ShoyaibulIslam": {name: "মোঃ সোয়াইবুল ইসলাম", desig: "কার্যনির্বাহী সদস্য", phone: "01891-576399", id: "E001110", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/23rJBjpH/image.png", bio: "কার্যনির্বাহী সদস্য"},
+    "AbuHuraira": {name: "আবু হুরাইরা", desig: "কার্যনির্বাহী সদস্য", phone: "01851-437636", id: "E001111", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/5WMM4qhn/image.png", bio: "কার্যনির্বাহী সদস্য"},
+    "Ehsan": {name: "মোঃ এহসান", desig: "কার্যনির্বাহী সদস্য", phone: "01871-625768", id: "E001112", address: "মহেশখালী, কক্সবাজার", img: "https://i.ibb.co/WpWvN55p/image.png", bio: "কার্যনির্বাহী সদস্য"},
+
+    // === 3. UPODESHTA PORISHOD ===
+    "Fokhrul": {name: "জনাব ফখরুল ইসলাম", desig: "প্রধান উপদেষ্টা", phone: "01851374400", id: "A001000", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/8nN4gCqb/image.png", bio: "প্রধান উপদেষ্টা"},
+    "Ziaul": {name: "জনাব মৌঃ জিয়াউল করিম", desig: "সম্মানিত উপদেষ্টা", phone: "01829254747", id: "A001200", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/kVN3vGy6/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "Farid": {name: "জনাব মাওলানা মোঃ ফরিদ", desig: "সম্মানিত উপদেষ্টা", phone: "018xxxxxxxx", id: "A001300", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/39q43Szs/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "SelimMember": {name: "জনাব মোঃ সেলিম (মেম্বার)", desig: "সম্মানিত উপদেষ্টা", phone: "01839223449", id: "A001400", address: "ইউনূছখালী, মহেশখালী", img: "https://i.ibb.co/KjG2xv4x/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "AbduShukkur": {name: "জনাব মাওলানা আব্দু শুক্কুর", desig: "সম্মানিত উপদেষ্টা", phone: "01815670257", id: "A001500", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/TGWMkvP/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "AbulKashem": {name: "জনাব মাওলানা আবুল কাশেম", desig: "সম্মানিত উপদেষ্টা", phone: "018xxxxxxxx", id: "A001600", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/04ZdLYQ/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "EmranSarwar": {name: "জনাব এমরান সরওয়ার", desig: "সম্মানিত উপদেষ্টা", phone: "01829606841", id: "A001700", address: "ইউনূছখালী, মহেশখালী", img: "https://i.ibb.co/Mxgz6rJ7/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "KamranHillol": {name: "জনাব কামরান হিল্লোল", desig: "সম্মানিত উপদেষ্টা", phone: "01833277772", id: "A001800", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/ZRWpDNqM/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "OsmanGoni": {name: "জনাব মোঃ ওসমান গণি ওসমান", desig: "সম্মানিত উপদেষ্টা", phone: "01786959334", id: "A001900", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/TMHf1JKC/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "AbdulAziz": {name: "জনাব মোঃ আব্দুল আজিজ", desig: "সম্মানিত উপদেষ্টা", phone: "01876545327", id: "A002000", address: "মারকাঘোনা, মহেশখালী", img: "https://i.ibb.co/BHSBCBYq/image.png", bio: "সম্মানিত উপদেষ্টা"},
+    "NezamUddin": {name: "জনাব নেজাম উদ্দিন", desig: "সম্মানিত উপদেষ্টা", phone: "01825650746", id: "A002100", address: "মাইজপাড়া, মহেশখালী", img: "https://i.ibb.co/VWzDq7KG/image.png", bio: "সম্মানিত উপদেষ্টা"}
+};
+
+// URL theke name neya
+const urlParams = new URLSearchParams(window.location.search);
+const memberKey = urlParams.get('name');
+const member = members[memberKey];
+
+// Data bosano
+if(member){
+    document.getElementById('profileImg').style.backgroundImage = `url('${member.img}')`;
+    document.getElementById('profileName').innerText = member.name;
+    document.getElementById('profilePhone').innerText = member.phone;
+    document.getElementById('profileID').innerText = member.id; // ID EKHANE SHOW HOBE
+    document.getElementById('profileAddress').innerText = member.address;
+    document.getElementById('profileDesignation').innerText = member.bio;
+    document.getElementById('callBtn').href = `tel:${member.phone}`;
+} else {
+    document.getElementById('profileName').innerText = "সদস্য পাওয়া যায়নি";
+    document.getElementById('profileID').innerText = "N/A";
+}
+</script>
+
+</body>
+</html>

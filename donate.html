@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background-color: #f4f7f9;
+        }
+        .donation-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        /* হেডার */
+        .header {
+            background: linear-gradient(135deg, #E2136E, #BD047B);
+            padding: 16px;
+            text-align: center;
+        }
+        .header h2 {
+            color: #ffffff; /* লাল রঙের চেয়ে সাদা লেখাটি এখানে বেশি প্রিমিয়াম লাগবে */
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        /* প্রোফাইল সেকশন */
+        .profile-section {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px dashed #ddd;
+        }
+        .designation {
+            color: #B8860B;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .name {
+            font-size: 18px;
+            color: #333;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+        .phone-num {
+            font-size: 15px;
+            color: #555;
+            font-weight: bold;
+            background: #eef2f5;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        /* বাটন সেকশন */
+        .button-container {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        /* ব্র্যান্ড কালার এবং আইকন */
+        .btn-bkash {
+            background-color: #E2136E;
+        }
+        .btn-nagad {
+            background-color: #F42F1D;
+        }
+        .btn-call {
+            background-color: #2ecc71;
+        }
+        .btn img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="donation-card">
+    <!-- হেডার -->
+    <div class="header">
+        <h2>💸 অনুদান পাঠান 💸</h2>
+    </div>
+
+    <!-- তথ্য -->
+    <div class="profile-section">
+        <div class="designation">🟤 অর্থ সম্পাদক</div>
+        <h3 class="name">হাফেজ মৌঃ আব্দুল্লাহ আল মাসুদ</h3>
+        <div class="phone-num">📞 ০১৮৫৮-৩৪৪২৬০</div>
+    </div>
+
+    <!-- বাটনসমূহ -->
+    <div class="button-container">
+        <!-- বিকাশ বাটন (লোগোসহ) -->
+        <a href="https://www.bkash.com/app/" class="btn btn-bkash">
+            <img src="https://i.ibb.co/b3M3vWz/bkash-logo.png" alt="bKash">
+            bKash অ্যাপ ওপেন করুন
+        </a>
+
+        <!-- নগদ বাটন (লোগোসহ) -->
+        <a href="https://www.nagad.com.bd/" class="btn btn-nagad">
+            <img src="https://i.ibb.co/68X6YfM/nagad-logo.png" alt="Nagad">
+            Nagad অ্যাপ ওপেন করুন
+        </a>
+
+        <!-- কল বাটন -->
+        <a href="tel:01858344260" class="btn btn-call">
+            <span>📞</span> কল করুন
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গঠনতন্ত্র ও নীতিমালা</title>
+    
+    <!-- গুগল ফন্ট লিংক (Hind Siliguri) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fb;
+            color: #333;
+            -webkit-user-select: none;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        /* ওয়েলকাম স্প্ল্যাশ স্ক্রিন */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #0052d4, #4364f7, #6fb1fc);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* গোল লোগো এরিয়া */
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        .logo-container img {
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        #splash-screen h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        #splash-screen p {
+            font-size: 16px;
+            margin: 0 0 40px 0;
+            opacity: 0.95;
+        }
+
+        /* শুরু করুন বাটন */
+        .start-btn {
+            background-color: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 14px 45px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .start-btn:active {
+            transform: scale(0.95);
+            background-color: #e6b800;
+        }
+
+        /* পাসওয়ার্ড পপ-আপ মডাল */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 85%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #333;
+            animation: popUp 0.3s ease-out;
+        }
+        @keyframes popUp {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-content h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: #1e3c72;
+        }
+        .password-input {
+            width: 90%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            outline: none;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+        .password-input:focus {
+            border-color: #4364f7;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .modal-btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .submit-btn {
+            background-color: #4364f7;
+            color: white;
+        }
+        .cancel-btn {
+            background-color: #eee;
+            color: #555;
+        }
+
+        /* মূল অ্যাপ কন্টেন্ট এরিয়া */
+        #main-app {
+            display: block;
+        }
+        
+        /* বুক হেডার বা কভার */
+        .book-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .book-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .slogan {
+            font-size: 13px;
+            color: #00ffcc;
+            margin: 8px 0 0 0;
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        /* বইয়ের পাতার নেভিগেশন (Tabs) */
+        .book-navigation {
+            display: flex;
+            overflow-x: auto;
+            background-color: #ffffff;
+            border-bottom: 2px solid #eaeaea;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+            z-index: 100;
+            scrollbar-width: none;
+        }
+        .book-navigation::-webkit-scrollbar {
+            display: none;
+        }
+        .nav-tab {
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .nav-tab.active {
+            color: #1e3c72;
+            border-bottom: 3px solid #1e3c72;
+            background-color: #f0f4f8;
+        }
+        
+        /* বইয়ের ভেতরের পেজ বা কন্টেন্ট */
+        .book-container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .book-page {
+            display: none;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .book-page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* কন্টেন্ট ফরম্যাটিং */
+        h2 {
+            color: #1e3c72;
+            font-size: 18px;
+            border-bottom: 2px solid #1e3c72;
+            padding-bottom: 6px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        h2:first-child {
+            margin-top: 0;
+        }
+        h3 {
+            color: #2c3e50;
+            font-size: 15px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        p {
+            margin: 0 0 12px 0;
+            font-size: 14.5px;
+            text-align: justify;
+        }
+        ul {
+            margin: 0 0 15px 0;
+            padding-left: 20px;
+            font-size: 14.5px;
+        }
+        li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        
+        /* স্পেশাল ফন্ট প্রোটেকশন ক্লাস */
+        .num-fix {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        .text-num-fix {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+        
+        .highlight-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            font-size: 13.5px;
+            border-radius: 4px;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+        .footer {
+            text-align: center;
+            font-size: 13.5px;
+            color: #555;
+            margin-top: 30px;
+            border-top: 1px dashed #ddd;
+            padding-top: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ১. ওয়েলকাম স্প্ল্যাশ স্ক্রিন -->
+    <div id="splash-screen">
+        <div class="logo-container">
+            <img src="https://i.ibb.co/bMQVZYck/image.png" id="app-logo" alt="AJS Logo">
+        </div>
+        <h1>"অভিযাত্রিক যুব সংঘ, মহেশখালী"</h1>
+        <p>গঠনতন্ত্র ও নীতিমালা (এজেএস)</p>
+        <button class="start-btn" onclick="showPasswordModal()">শুরু করুন</button>
+    </div>
+
+    <!-- ২. পাসওয়ার্ড ডায়ালগ মডাল -->
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h3>🔐 অ্যাক্সেস পাসওয়ার্ড লিখুন</h3>
+            <input type="password" id="password-field" class="password-input" placeholder="••••••••">
+            <div class="modal-buttons">
+                <button class="modal-btn cancel-btn" onclick="closePasswordModal()">বাতিল</button>
+                <button class="modal-btn submit-btn" onclick="verifyPassword()">নিশ্চিত করুন</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ৩. মূল অ্যাপ ইন্টারফেস -->
+    <div id="main-app">
+        <!-- হেডার বা বইয়ের কভার -->
+        <div class="book-header">
+            <h1>"অভিযাত্রিক যুব সংঘ, মহেশখালী” (এজেএস)</h1>
+            <p class="slogan">📢 একসাথে চলি মানবতার কাজ করি, আমরা অভিযাত্রিক যুব সংঘ মহেশখালী।</p>
+        </div>
+
+        <!-- চ্যাপ্টার মেনু (বইয়ের পাতার নেভিগেশন) -->
+        <div class="book-navigation">
+            <button class="nav-tab active" onclick="openPage(event, 'page-intro')">📖 <b>প্রস্তাবনা</b></button>
+            <button class="nav-tab" onclick="openPage(event, 'page-sec1')">📍 ধারা <span class="text-num-fix">১</span> - <span class="text-num-fix">৩</span></button>
+            <button class="nav-tab" onclick="openPage(event, 'page-sec2')">📍 ধারা <span class="text-num-fix">৪</span> - <span class="text-num-fix">৫</span></button>
+            <button class="nav-tab" onclick="openPage(event, 'page-sec3')">💳 অর্থ ও মিটিং ৬-৭</button>
+            <button class="nav-tab" onclick="openPage(event, 'page-sec4')">⚖️ বিবিধ ধারা ৮-১৩</button>
+        </div>
+
+        <div class="book-container">
+            <!-- পেজ ১: প্রস্তাবনা -->
+            <div id="page-intro" class="book-page active">
+                <h2>📍 গঠনতন্ত্র ও নীতিমালা, (এজেএস)</h2>
+                <h3>📋 <b>প্রস্তাবনা:-</b></h3>
+                <p>নিয়মতান্ত্রিক যুবসমাজকে মানবিক, শিক্ষিত, দায়িত্বশীল ও সমাজসেবামূলক কর্মকাণ্ডে সম্পৃক্ত করার লক্ষ্যে এবং সমাজের অসহায়, দুস্থ ও সুবিধাবঞ্চিত মানুষের কল্যাণে কাজ করার উদ্দেশ্যে "অভিযাত্রিক যুব সংঘ, মহেশখালী” (এজেএস)” প্রতিষ্ঠিত হয়। এই সংগঠন সম্পূর্ণ অরাজনৈতিক, অলাভজনক, স্বেচ্ছাসেবী ও জনকল্যাণমূলক নীতির ভিত্তিতে পরিচালিত হবে।</p>
+            </div>
+
+            <!-- পেজ ২: ধারা ১ - ৩ -->
+            <div id="page-sec1" class="book-page">
+                <h2>🔰 ধারা-<span class="num-fix">১</span>: নাম, পরিচয় ও কার্যালয়:-</h2>
+                <p><b class="num-fix">১.১</b> সংগঠনের নাম: "অভিযাত্রিক যুব সংঘ, মহেশখালী" -সংক্ষেপে "এজেএস (AJS)"</p>
+                <p><b class="num-fix">১.২</b> ইংরেজি নাম: Adventurous Youth Society, Moheshkhali (AJS)</p>
+                <p><b class="num-fix">১.৩</b> প্রধান কার্যালয়:<br>কালারমারছড়া, মহেশখালী, কক্সবাজার।</p>
+                <p><b class="num-fix">১.৪</b> প্রয়োজনে স্থায়ী পরিষদের অনুমোদনক্রমে শাখা বা উপ-কার্যালয় স্থাপন করা যাবে।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">২</span>: প্রতিষ্ঠাকাল ও প্রকৃতি:</h2>
+                <p><b class="num-fix">২.১</b> প্রতিষ্ঠার তারিখ: <span class="text-num-fix">২১</span> ফেব্রুয়ারি <span class="text-num-fix">২০২৫</span> খ্রিস্টাব্দ।</p>
+                <p><b class="num-fix">২.২</b> সংগঠনের প্রকৃতি:<br>-অরাজনৈতিক- অলাভজনক স্বেচ্ছাসেবী সামাজিক- মানবিক শিক্ষামূলক- ক্রীড়া ও পরিবেশবান্ধব।</p>
+                <p><b class="num-fix">২.৩</b> সংগঠন কোনো রাজনৈতিক দল, ধর্মীয় গোষ্ঠী বা ব্যক্তিগত স্বার্থে ব্যবহৃত হবে না।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">৩</span>: লক্ষ্য ও উদ্দেশ্য:</h2>
+                <p>সংগঠনের প্রধান লক্ষ্য ও উদ্দেশ্য হলো:-</p>
+                <ul>
+                    <li><b class="num-fix">৩.১</b> ছাত্র ও যুবসমাজের নৈতিক, সামাজিক ও শিক্ষাগত মান উন্নয়ন।</li>
+                    <li><b class="num-fix">৩.২</b> অসহায়, দুস্থ, দরিদ্র ও সুবিধাবঞ্চিত মানুষের পাশে দাঁড়ানো।</li>
+                    <li><b class="num-fix">৩.৩</b> শিক্ষা সহায়তা, বৃত্তি, বই বিতরণ ও ক্যারিয়ার সচেতনতা কার্যক্রম পরিচালনা।</li>
+                    <li><b class="num-fix">৩.৪</b> মাদক, সন্ত্রাস, জঙ্গিবাদ ও অপরাধ বিরোধী জনসচেতনতা বৃদ্ধি।</li>
+                    <li><b class="num-fix">৩.৫</b> বাল্যবিবাহ, যৌতুক, নারী নির্যাতন ও সামাজিক কুসংস্কারের বিরুদ্ধে জনমত গঠন।</li>
+                    <li><b class="num-fix">৩.৬</b> পরিবেশ সংরক্ষণ, বৃক্ষরোপণ ও পরিচ্ছন্নতা অভিযান পরিচালনা।</li>
+                    <li><b class="num-fix">৩.৭</b> রক্তদান, স্বাস্থ্যসেবা, শীতবস্ত্র বিতরণ ও চিকিৎসা সহায়তা কার্যক্রম পরিচালনা।</li>
+                    <li><b class="num-fix">৩.৮</b> প্রাকৃতিক দুর্যোগে ত্রাণ ও পুনর্বাসন কার্যক্রম পরিচালনা। সৃজনশীল কর্মকাণ্ডের প্রসার ঘটানো।</li>
+                    <li><b class="num-fix">৩.৯</b> খেলাধুলা, সাংস্কৃতিক কার্যক্রম পরিচালনা করা।</li>
+                    <li><b class="num-fix">৩.১০</b> জাতীয় দিবস, আন্তর্জাতিক দিবস ও প্রতিষ্ঠাবার্ষিকী যথাযথ মর্যাদায় পালন করা।</li>
+                </ul>
+            </div>
+
+            <!-- পেজ ৩: ধারা ৪ - ৫ -->
+            <div id="page-sec2" class="book-page">
+                <h2>🔰 ধারা-<span class="num-fix">৪</span>: সদস্যপদ:</h2>
+                <h3><span class="num-fix">৪.১</span> সদস্য হওয়ার যোগ্যতা:-</h3>
+                <ul>
+                    <li>মহেশখালী উপজেলার স্থায়ী বাসিন্দা হতে হবে।</li>
+                    <li>সুনামের অধিকারী হতে হবে।</li>
+                    <li>সংগঠনের উদ্দেশ্য ও নীতির প্রতি শ্রদ্ধাশীল হতে হবে।</li>
+                    <li>বয়স কমপক্ষে <span class="text-num-fix">১৬</span> বছর হতে হবে।</li>
+                </ul>
+                
+                <h3><span class="num-fix">৪.২</span> সদস্যের প্রকারভেদ:-</h3>
+                <p>ক) স্থায়ী পরিষদ (পরিচালক-সদস্য)।</p>
+                <p>খ) কার্যনির্বাহী সদস্য।</p>
+                <p>গ) সম্মানিত উপদেষ্টা সদস্য।</p>
+                
+                <h3><span class="num-fix">৪.৩</span> সদস্যপদ গ্রহণ:-</h3>
+                <p>সদস্যপদ লাভের জন্য নির্ধারিত ফরমে আবেদন করতে হবে। স্থায়ী পরিষদের অনুমোদনক্রমে সদস্যপদ প্রদান করা হবে।</p>
+                
+                <h3><span class="num-fix">৪.৪</span> সদস্যপদ বাতিল:-</h3>
+                <p>নিম্নোক্ত কারণে সদস্যপদ বাতিল হতে পারে-</p>
+                <ul>
+                    <li>সংগঠনবিরোধী কার্যকলাপে সম্পৃক্ত হলে।</li>
+                    <li>আর্থিক অনিয়ম প্রমাণিত হলে।</li>
+                    <li>নৈতিক স্খলন হলে।</li>
+                    <li>সাংগঠনিক শৃঙ্খলা ভঙ্গ করলে।</li>
+                    <li>সংগঠনের সুনাম ক্ষুণ্ণ করা হলে।</li>
+                </ul>
+                <div class="highlight-box">⚠️ <b>বিদ্র:-</b> সদস্যপদ বাতিলের ক্ষেত্রে স্থায়ী পরিষদের সিদ্ধান্ত চূড়ান্ত বলে গণ্য হবে।</div>
+
+                <h2>🔰 ধারা-<span class="num-fix">৫</span>: সাংগঠনিক কাঠামো:-</h2>
+                <h3><span class="num-fix">৫.১</span> স্থায়ী পরিষদ:-</h3>
+                <p>স্থায়ী পরিষদ সংগঠনের সর্বোচ্চ নীতিনির্ধারণী কর্তৃপক্ষ।</p>
+                <p>সদস্য সংখ্যা: <span class="text-num-fix">১০</span> জন।</p>
+                <p><b>★দায়িত্বপ্রাপ্ত পদসমূহ:</b></p>
+                <ul>
+                    <li>-চেয়ারম্যান <span class="text-num-fix">১</span> জন</li>
+                    <li>প্রধান নির্বাহী -<span class="text-num-fix">১</span> জন</li>
+                    <li>পরিচালক <span class="text-num-fix">৬</span> জন</li>
+                    <li>কার্যনির্বাহী কমিটির 'সভাপতি' (পদাধিকারবলে-সদস্য) - <span class="text-num-fix">১</span> জন</li>
+                    <li>কার্যনির্বাহী কমিটির 'সাধারণ সম্পাদক' (পদাধিকারবলে-সদস্য)- <span class="text-num-fix">১</span> জন</li>
+                </ul>
+                <p><b>স্থায়ী পরিষদের দায়িত্ব ও কর্তব্য:-</b></p>
+                <ul>
+                    <li>নীতিমালা প্রণয়ন করা।</li>
+                    <li>গঠনতন্ত্র সংশোধন বিষয়ে সিদ্ধান্ত গ্রহণ করা।</li>
+                    <li>আর্থিক অনুমোদন দেওয়া।</li>
+                    <li>কার্যনির্বাহী কমিটি গঠন ও বাতিল এবং তদারকি করা।</li>
+                    <li>সংগঠনের দীর্ঘমেয়াদী পরিকল্পনা প্রণয়ন করা।</li>
+                </ul>
+                <div class="highlight-box">📢 <b>বিদ্র:-</b> উক্ত সংগঠনের প্রতিষ্ঠাতা চেয়ারম্যান ও প্রধান নির্বাহী স্বেচ্ছায় পদত্যাগ করা ব্যতিত তাঁরা নিজ দায়িত্বে বহাল থাকবেন।</div>
+                
+                <h3><span class="num-fix">৫.২</span> কার্যনির্বাহী কমিটি/পরিষদ:-</h3>
+                <p>মেয়াদ: <span class="text-num-fix">২</span> বছর</p>
+                <p>সদস্য সংখ্যা: <span class="text-num-fix">১৩</span> জন।</p>
+                <p><b>★দায়িত্বপ্রাপ্ত পদসমূহ:</b></p>
+                <p>সভাপতি, সাধারণ সম্পাদক, সাংগঠনিক সম্পাদক, অর্থ সম্পাদক, দপ্তর সম্পাদক, প্রচার ও প্রকাশনা সম্পাদক, সমাজকল্যাণ বিষয়ক সম্পাদক, শিক্ষা ও সংস্কৃতি বিষয়ক সম্পাদক, যুব ও ক্রীড়া বিষয়ক সম্পাদক, সদস্য-<span class="text-num-fix">০৪</span> জন।</p>
+                <div class="highlight-box">💡 <b>বিদ্র:- কার্যনির্বাহী কমিটির দায়িত্ব ও কর্তব্য:</b> সংগঠনের দৈনন্দিন কার্যক্রম পরিচালনা করা। (সংগঠনের মূল চালিকাশক্তি)</div>
+
+                <h3><span class="num-fix">৫.৩</span> উপদেষ্টা পরিষদ:-</h3>
+                <p>সদস্য সংখ্যা: <span class="text-num-fix">১১</span> জন।</p>
+                <p><b>★ দায়িত্বপ্রাপ্ত সম্মানিত পদসমূহ:</b></p>
+                <p>প্রধান উপদেষ্টা <span class="text-num-fix">১</span> জন, সম্মানিত উপদেষ্টা <span class="text-num-fix">১০</span> জন।</p>
+                <div class="highlight-box">✨ <b>বিদ্র:-</b> উপদেষ্টা পরিষদ সংগঠনের উন্নয়ন ও নীতিনির্ধারণে পরামর্শ প্রদান করবেন।</div>
+            </div>
+
+            <!-- পেজ ৪: আর্থিক বিষয় ও মিটিং (ধারা ৬ - ৭) -->
+            <div id="page-sec3" class="book-page">
+                <h2>🔰 ধারা-<span class="num-fix">৬</span>: আর্থিক ব্যবস্থাপনা ও তহবিল:-</h2>
+                <h3><span class="num-fix">৬.১</span> তহবিলের উৎস:-</h3>
+                <p>সদস্যদের মাসিক চাঁদা, এককালীন অনুদান, দান ও সহযোগিতা, বৈধ তহবিল সংগ্রহ কার্যক্রম, শুভանুধ্যায়ীদের সহায়তা, সম্মানিত উপদেষ্টাবর্গের আর্থিক অনুদান।</p>
+                
+                <h3><span class="num-fix">৬.২</span> bank হিসাব:-</h3>
+                <p>সংগঠনের নামে ব্যাংক হিসাব খোলা ও পরিচালিত হবে।</p>
+                <p><b>★ নিম্নোক্ত তিন জন দায়িত্বপ্রাপ্ত কর্মকর্তার যৌথ স্বাক্ষরে হিসাব খোলা ও পরিচালিত হবে:</b></p>
+                <p>(কার্যনির্বাহী কমিটি'র সভাপতি, সাধারণ সম্পাদক, অর্থ সম্পাদক।)</p>
+                <div class="highlight-box">⚠️ <b>বিদ্র:-</b> তবে স্থায়ী পরিষদের পূর্বানুমোদন ছাড়া কোনো আর্থিক লেনদেন বা খরচ করা যাবে না।</div>
+                
+                <h3><span class="num-fix">৬.৩</span> হিসাব নিরীক্ষা-</h3>
+                <p>প্রতি অর্থবছর শেষে সংগঠনের আয়-ব্যয়ের পূর্ণাঙ্গ হিসাব প্রস্তুত করা হবে। উক্ত হিসাব নিরীক্ষার মাধ্যমে যাচাই-বাছাই শেষে সাধারণ সভায় উপস্থাপন করা হবে এবং প্রয়োজনীয় অনুমোদন গ্রহণ করা হবে।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">৭</span>: সভা/মিটিং:-</h2>
+                <h3><span class="num-fix">৭.১</span> স্থায়ী পরিষদের সভা-</h3>
+                <p>ক) বছরে ন্যূনতম দুই (<span class="text-num-fix">২</span>) বার স্থায়ী পরিষদের সভা অনুষ্ঠিত হবে।</p>
+                <p>খ) সভা আহ্বানের ক্ষেত্রে কমপক্ষে সাত (<span class="text-num-fix">৭</span>) দিন পূর্বে লিখিত বা ডিজিটাল নোটিশ প্রদান করতে হবে।</p>
+                
+                <h3><span class="num-fix">৭.২</span> সাধারণ সভা-</h3>
+                <p>ক) প্রতি তিন (<span class="text-num-fix">৩</span>) মাস অন্তর অন্তর সাধারণ সভা অনুষ্ঠিত হবে।</p>
+                <p>খ) সভার জন্য কমপক্ষে তিন (<span class="text-num-fix">৩</span>) দিন পূর্বে নোটিশ প্রদান করতে হবে।</p>
+                
+                <h3><span class="num-fix">৭.৩</span> কার্যনির্বাহী পরিষদের সভা-</h3>
+                <p>ক) প্রতি দুই (<span class="text-num-fix">২</span>) মাসে অন্তত এক (<span class="text-num-fix">১</span>) বার কার্যনির্বাহী পরিষদের সভা অনুষ্ঠিত হবে।</p>
+                <p>খ) সভার জন্য কমপক্ষে তিন (<span class="text-num-fix">৩</span>) দিন পূর্বে নোটিশ প্রদান করতে হবে।</p>
+                
+                <h3><span class="num-fix">৭.৪</span> জরুরি সভা-</h3>
+                <p>সংগঠনের বিশেষ প্রয়োজন, সংকট বা গুরুত্বপূর্ণ সিদ্ধান্ত গ্রহণের ক্ষেত্রে স্থায়ী পরিষদের চেয়ারম্যানের আহ্বানে জরুরি সভা অনুষ্ঠিত হতে পারবে।</p>
+                
+                <h3><span class="num-fix">৭.৫</span> অনলাইন সভা-</h3>
+                <p>বিশেষ পরিস্থিতিতে অথবা প্রয়োজনবোধে অনলাইন প্ল্যাটফর্মে সভা আয়োজন করা যাবে এবং উক্ত সভা সরাসরি অনুষ্ঠিত সভার ন্যায় বৈধ ও কার্যকর বলে গণ্য হবে।</p>
+            </div>
+
+            <!-- পেজ ৫: অন্যান্য ধারা (ধারা ৮ - ১৩) -->
+            <div id="page-sec4" class="book-page">
+                <h2>🔰 ধারা-<span class="num-fix">৮</span>: নির্বাচন ও মনোনয়ন:</h2>
+                <p><b class="num-fix">৮.১</b> কার্যনির্বাহী পরিষদের সদস্যবৃন্দ স্থায়ী পরিষদ কর্তৃক নির্বাচিত অথবা মনোনীত হবেন।</p>
+                <p><b class="num-fix">৮.২</b> কার্যনির্বাহী পরিষদের কোনো পদ শূন্য হলে স্থায়ী পরিষদ উক্ত পদে নতুন সদস্য মনোনয়ন প্রদান করতে পারবে।</p>
+                <p><b class="num-fix">৮.৩</b> সংগঠনের স্বার্থ, শৃঙ্খলা ও কার্যকারিতা বজায় রাখার লক্ষ্যে যথাযথ কারণ দর্শিয়ে কোনো কর্মকর্তা বা সদস্যকে অপসারণ করা যেতে পারে।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">৯</span>: শৃঙ্খলা বিধান:-</h2>
+                <p><b class="num-fix">৯.১</b> সংগঠনের সকল সদস্যকে এই গঠনতন্ত্র, নীতিমালা ও সিদ্ধান্তসমূহ মেনে চলতে হবে।</p>
+                <p><b class="num-fix">৯.২</b> সদস্যদের মধ্যে পারস্পরিক শ্রদ্ধাবোধ, সৌহার্দ্য, ভ্রাতৃত্ব ও সহযোগিতার পরিবেশ বজায় রাখতে হবে।</p>
+                <p><b class="num-fix">৯.৩</b> সংগঠনের নাম, পরিচয়, প্রতীক বা সম্পদ ব্যবহার করে কোনো সদস্য ব্যক্তিগত, রাজনৈতিক বা আর্থিক সুবিধা অর্জন করতে পারবেন না।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">১০</span>: গঠনতন্ত্র সংশোধন:-</h2>
+                <p><b class="num-fix">১০.১</b> সাধারণ সভায় উপস্থিত সদস্যদের কমপক্ষে দুই-তৃতীয়াংশ (<span class="text-num-fix">২/৩</span>) ভোটের মাধ্যমে গঠনতন্ত্রের কোনো ধারা সংশোধন, সংযোজন বা বিয়োজন করা যাবে।</p>
+                <p><b class="num-fix">১০.২</b> স্থায়ী পরিষদ, উপদেষ্টা পরিষদের পরামর্শক্রমে নতুন ধারা সংযোজন বা সংশোধনের প্রস্তাব উত্থাপন করতে পারবে।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">১১</span>: সংগঠনের প্রতীক, স্লোগান ও পতাকা:-</h2>
+                <p><b class="num-fix">১১.১</b> সংগঠনের নিজস্ব প্রতীক, স্লোগান ও পতাকা থাকবে, যা সংগঠনের আদর্শ, উদ্দেশ্য ও পরিচয়ের প্রতিফলন ঘটাবে।</p>
+                <p><b class="num-fix">১১.২</b> স্থায়ী পরিষদের পূর্বানুমোদন ব্যতীত সংগঠনের প্রতীক, স্লোগান বা পতাকার কোনো পরিবর্তন করা যাবে না।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">১২</span>: প্রতিষ্ঠাবার্ষিকী:</h2>
+                <p>প্রতি বছর <span class="text-num-fix">২১</span> ফেব্রুয়ারি যথাযোগ্য মর্যাদা, উৎসাহ ও ভাবগাম্ভীর্যের সঙ্গে সংগঠনের প্রতিষ্ঠাবার্ষিকী উদযাপন করা হবে এবং এ উপলক্ষে বিভিন্ন সামাজিক, সাংস্কৃতিক ও সেবামূলক কর্মসূচি গ্রহণ করা যেতে পারে।</p>
+
+                <h2>🔰 ধারা-<span class="num-fix">১৩</span>: বিলুপ্তি-</h2>
+                <p><b class="num-fix">১৩.১</b> বিশেষ ও অনিবার্য পরিস্থিতিতে সংগঠন বিলুপ্ত করার প্রয়োজন দেখা দিলে স্থায়ী পরিষদের মোট সদস্যের কমপক্ষে দুই-তৃতীয়াংশ (<span class="text-num-fix">২/৩</span>) সদস্যের সম্মতি আবশ্যক হবে।</p>
+                <p><b class="num-fix">১৩.২</b> সংগঠন বিলুপ্ত হলে এর সকল স্থাবর ও অস্থাবর সম্পত্তি, অর্থ ও দায়-দায়িত্ব মহেশখালী উপজেলার কোনো নিবন্ধিত সেবামূলক, জনকল্যাণমূলক বা দাতব্য প্রতিষ্ঠানের নিকট হস্তান্তর করা হবে।</p>
+                <p><b class="num-fix">১৩.৩</b> সংগঠন বিলুপ্তি এবং সম্পদ হস্তান্তর সংক্রান্ত বিষয়ে স্থায়ী পরিষদের গৃহীত সিদ্ধান্ত চূড়ান্ত ও বাধ্যতামূলক বলে গণ্য হবে।</p>
+                
+                <!-- পেজের ফুটার -->
+                <div class="footer">
+                    <p>★ অনুমোদনক্রমেঃ-</p>
+                    <p><b>[স্থায়ী পরিষদ]</b><br>অভিযাত্রিক যুব সংঘ, মহেশখালী (এজেএস)</p>
+                    <p>প্রতিষ্ঠিত: <span class="text-num-fix">২১</span> ফেব্রুয়ারি <span class="text-num-fix">২০২৫</span> খ্রীঃ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // আপনার পাসওয়ার্ড এখানে সেট করা আছে
+        const ACCESS_PASSWORD = "ajs222000"; 
+
+        function showPasswordModal() {
+            document.getElementById("password-modal").style.display = "flex";
+            document.getElementById("password-field").focus();
+        }
+
+        function closePasswordModal() {
+            document.getElementById("password-modal").style.display = "none";
+            document.getElementById("password-field").value = "";
+        }
+
+        function verifyPassword() {
+            var inputPass = document.getElementById("password-field").value;
+            if (inputPass === ACCESS_PASSWORD) {
+                document.getElementById("password-modal").style.display = "none";
+                document.getElementById("splash-screen").style.opacity = "0";
+                document.getElementById("splash-screen").style.visibility = "hidden";
+                setTimeout(function() {
+                    document.getElementById("splash-screen").style.display = "none";
+                }, 500);
+            } else {
+                alert("ভুল পাসওয়ার্ড! অনুগ্রহ করে সঠিক পাসওয়ার্ড দিন।");
+                document.getElementById("password-field").value = "";
+                document.getElementById("password-field").focus();
+            }
+        }
+
+        document.getElementById("password-field").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                verifyPassword();
+            }
+        });
+
+        function openPage(evt, pageName) {
+            var i, bookPage, navTab;
+            bookPage = document.getElementsByClassName("book-page");
+            for (i = 0; i < bookPage.length; i++) {
+                bookPage[i].className = bookPage[i].className.replace(" active", "");
+            }
+            navTab = document.getElementsByClassName("nav-tab");
+            for (i = 0; i < navTab.length; i++) {
+                navTab[i].className = navTab[i].className.replace(" active", "");
+            }
+            document.getElementById(pageName).className += " active";
+            evt.currentTarget.className += " active";
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+
+</body>
+</html>

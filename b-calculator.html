@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Group Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .calc-box { background:#fff; padding:20px; border-radius:12px; margin:20px 15px; box-shadow:0 2px 8px #0001; }
+    .calc-box select, .calc-box button { width:100%; padding:12px; margin-top:10px; font-size:16px; border-radius:8px; border:1px solid #ccc; }
+    .calc-box button { background:#ef4444; color:#fff; font-weight:700; border:none; }
+    #result { margin-top:15px; font-size:18px; font-weight:700; text-align:center; }
+  </style>
+</head>
+<body>
+  <header class="topbar">অভিযাত্রিক যুব সংঘ</header>
+  <main class="container">
+    <h2 style="text-align:center;">🩸 Blood Group Calculator</h2>
+    <div class="calc-box">
+      <label>Baba'r Blood Group:</label>
+      <select id="father"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select>
+      
+      <label>Ma'r Blood Group:</label>
+      <select id="mother"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option></select>
+      
+      <button onclick="calcBlood()">Possible Group Dekhao</button>
+      <div id="result"></div>
+    </div>
+  </main>
+  <script>
+    function calcBlood(){
+      let f = document.getElementById('father').value;
+      let m = document.getElementById('mother').value;
+      document.getElementById('result').innerHTML = `Possible: A, B, O, AB. <br><small>100% Confirm Lab Test e.</small>`;
+    }
+  </script>
+</body>
+</html>

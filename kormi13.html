@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কার্যনির্বাহী পরিষদ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body{font-family:'SolaimanLipi', 'Segoe UI';margin:0;padding:15px;background:#f4f7f9}
+h1{text-align:center;font-size:20px;margin-bottom:15px}
+.member-card{background:#fff;border-radius:12px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.profile-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:#333;flex-grow:1;cursor:pointer}
+.profile-link img{width:55px;height:55px;border-radius:50%;object-fit:cover}
+.profile-link h3{margin:0;font-size:16px;font-weight:700}
+.profile-link p{margin:2px 0 0 0;font-size:13px;color:#777}
+.call-btn{width:45px;height:45px;background:#2ecc71;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;text-decoration:none;flex-shrink:0;z-index:2; position:relative}
+</style>
+</head>
+<body>
+
+<h1>কার্যনির্বাহী পরিষদ - ১৩ জন</h1>
+
+<!-- ===== 1. Member 1 ===== -->
+<div class="member-card">
+  <a href="#" class="profile-link" 
+     data-name="আব্দুল কাদের" 
+     data-phone="01711111"
+     data-thikana="মহেশখালী, কক্সবাজার"
+     data-pesha="সভাপতি" 
+     data-boyos="45" 
+     data-bio="তিনি 2010 সাল থেকে সংগঠনের সাথে আছেন"
+     data-photo="https://i.ibb.co/abc/kader.jpg">
+     <img src="https://i.ibb.co/abc/kader.jpg" alt="Photo">
+     <div>
+       <h3>আব্দুল কাদের</h3>
+       <p>সভাপতি</p>
+     </div>
+  </a>
+  <a href="tel:01711111" class="call-btn" onclick="event.stopPropagation()"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<!-- ===== 2. Member 2 ===== -->
+<div class="member-card">
+  <a href="#" class="profile-link" 
+     data-name="কামাল হোসাইন" 
+     data-phone="01822222"
+     data-thikana="মহেশখালী" 
+     data-pesha="সাধারণ সম্পাদক"
+     data-boyos="38"
+     data-bio="তিনি শিক্ষা নিয়ে কাজ করেন"
+     data-photo="https://i.ibb.co/xyz/kamal.jpg">
+     <img src="https://i.ibb.co/xyz/kamal.jpg" alt="Photo">
+     <div>
+       <h3>কামাল হোসাইন</h3>
+       <p>সাধারণ সম্পাদক</p>
+     </div>
+  </a>
+  <a href="tel:01822222" class="call-btn" onclick="event.stopPropagation()"><i class="fa-solid fa-phone"></i></a>
+</div>
+
+<!-- ===== ... Eivabe 13 jon porjonto copy koro ===== -->
+
+<script src="ajs.js"></script>
+</body>
+</html>

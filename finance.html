@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অর্থ ও হিসাব - এজেএস</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+        }
+        .text-header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border-bottom: 4px solid #b8860b;
+        }
+        .text-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        .text-header .subtitle {
+            margin: 8px 0;
+            font-size: 16px;
+            color: #00ffcc;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .text-header .officer-info {
+            margin: 8px 0 0 0;
+            font-size: 14.5px;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-header .officer-info b {
+            color: #ffda79;
+        }
+        .container {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .balance-card {
+            background: #ffffff;
+            color: #333;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-top: 4px solid #1e3c72;
+        }
+        .balance-card h3 {
+            margin: 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7f8c8d;
+        }
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 10px 0;
+            color: #1e3c72;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        .stat-box p { margin: 0; font-size: 13px; color: #7f8c8d; }
+        .stat-box h4 { margin: 5px 0 0 0; font-size: 18px; }
+        .text-income { color: #2ecc71; }
+        .text-expense { color: #ff4757; }
+        .history-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+        .ledger-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ledger-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #2ecc71;
+        }
+        .ledger-item.expense {
+            border-left: 5px solid #ff4757;
+        }
+        .item-details h4 { margin: 0 0 4px 0; font-size: 15px; color: #2c3e50; }
+        .item-details span { font-size: 11px; color: #95a5a6; }
+        .item-amount { font-weight: 700; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+    <div class="text-header">
+        <h1>অভিযাত্রিক যুব সংঘ মহেশখালী</h1>
+        <div class="subtitle">💼 অর্থ ও হিসাব</div>
+        <div class="officer-info">
+            👤 হাফেজ মৌঃ আব্দুল্লাহ আল মাসুদ (<b>অর্থ সম্পাদক</b>)
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="balance-card">
+            <h3>💰 বর্তমান সমাপনী তহবিল</h3>
+            <div class="balance-amount">৳ <span id="total-balance">0</span></div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <p>মোট আয় (+)</p>
+                    <h4 class="text-income">৳ <span id="total-income">0</span></h4>
+                </div>
+                <div class="stat-box">
+                    <p>মোট ব্যয় (-)</p>
+                    <h4 class="text-expense">৳ <span id="total-expense">0</span></h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-title">
+            <span>📝 আয়-ব্যয়ের বিবরণী</span>
+        </div>
+
+        <div class="ledger-list" id="ledger-items"></div>
+    </div>
+
+    <script>
+        // এখানে তোমার হিসাব লিখো - নতুন হিসাব সবার উপরে বসাবা
+        let accounts = [
+            // Format: {title: "বিবরণ", amount: টাকা, type: "income/expense", date: "তারিখ"}
+            
+            // উদাহরণ হিসাব - এগুলা delete করে তোমার হিসাব লিখো
+            
+            {title: "জমা", amount: 300, type: "income", date: "20/06/2026"},
+            {title: "খরচ", amount: 00, type: "expense", date: "00/00/0000"},
+            
+        ];
+
+        function updateDashboard() {
+            let totalIncome = 0;
+            let totalExpense = 0;
+            let listHtml = '';
+
+            accounts.forEach(item => {
+                if (item.type === 'income') {
+                    totalIncome += item.amount;
+                    listHtml += `
+                        <div class="ledger-item">
+                            <div class="item-details">
+                                <h4>${item.title}</h4>
+                                <span>📅 ${item.date}</span>
+                            </div>
+                            <div class="item-amount text-income">+ ৳${item.amount.toLocaleString('bn-BD')}</div>
+                        </div>`;
+                } else {
+                    totalExpense += item.amount;
+                    listHtml += `
+                        <div class="ledger-item expense">
+                            <div class="item-details">
+                                <h4>${item.title}</h4>
+                                <span>📅 ${item.date}</span>
+                            </div>
+                            <div class="item-amount text-expense">- ৳${item.amount.toLocaleString('bn-BD')}</div>
+                        </div>`;
+                }
+            });
+
+            let totalBalance = totalIncome - totalExpense;
+
+            // Auto হিসাব করে দেখাবে
+            document.getElementById('total-income').innerText = totalIncome.toLocaleString('bn-BD');
+            document.getElementById('total-expense').innerText = totalExpense.toLocaleString('bn-BD');
+            document.getElementById('total-balance').innerText = totalBalance.toLocaleString('bn-BD');
+            document.getElementById('ledger-items').innerHTML = listHtml || '<p style="text-align:center; color:#777;">এখনো কোনো হিসাব আপলোড করা হয়নি।</p>';
+        }
+
+        updateDashboard();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+body {
+    background: #0d1117;
+    font-family: 'SolaimanLipi', 'Segoe UI', sans-serif;
+    color: #e6edf3;
+    margin: 0;
+    padding: 0;
+}
+
+/* SONGOTHONER NAM - BORDER SYSTEM */
+.org-header {
+    background: linear-gradient(90deg, #11998e, #38ef7d);
+    padding: 14px 15px;
+    text-align: center;
+    border-bottom: 3px solid #facc15;
+    position: sticky;
+    top: 0;
+    z-index: 11;
+}
+.org-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    color: #fff;
+}
+.org-header h1 i {
+    color: #facc15;
+    margin-right: 6px;
+}
+
+/* TOPBAR */
+.topbar {
+    background: #161b22;
+    color: #fff;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #30363d;
+}
+.back-btn {
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+}
+.topbar h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* SUBTITLE */
+.subtitle {
+    background: #161b22;
+    color: #2dd4bf;
+    padding: 12px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    border-bottom: 1px solid #30363d;
+}
+.subtitle i {
+    color: #22c55e;
+    margin-right: 5px;
+}
+
+.container {
+    padding: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #58a6ff;
+    margin: 25px 0 10px 5px;
+}
+
+.member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* CARD */
+.member-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s ease;
+}
+.member-card:hover {
+    background: #1f2937;
+    border-color: #58a6ff;
+}
+
+.border-active {
+    border: 2px solid #ef4444;
+}
+
+.member-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-color: #30363d;
+    border: 2px solid #30363d;
+    flex-shrink: 0;
+}
+
+.member-info {
+    flex: 1;
+    min-width: 0;
+}
+.member-info.member-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    color: #f0f6fc;
+}
+
+.member-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+}
+.member-info.member-designation {
+    font-size: 12px;
+    margin: 0;
+    color: #8b949e;
+    font-weight: 600;
+}
+.member-designation.president { color: #ef4444; }
+.member-designation.secretary { color: #f97316; }
+
+.member-area {
+    background: #1f2937;
+    color: #58a6ff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.member-info.member-phone {
+    font-size: 13px;
+    margin: 0;
+    color: #2dd4bf;
+    font-weight: 600;
+}
+.member-phone i {
+    margin-right: 4px;
+    font-size: 12px;
+}

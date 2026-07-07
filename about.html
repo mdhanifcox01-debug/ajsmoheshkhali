@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পরিচিতি - এজেএস</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #00ffcc;
+            --text-dark: #2c3e50;
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            
+            /* 🔗 ১. ক্লাবের মেইন লোগো লিংক */
+            --logo-url: url('https://i.ibb.co/bMQVZYck/image.png');
+
+            /* 🔗 ২. আপনার দেওয়া কর্মকর্তার ছবির ডিরেক্ট লিংকটি এখানে ফরম্যাট ঠিক করে বসানো হলো */
+            --officer-img-url: url('https://i.ibb.co/gMwrLyng/image.png');
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0;
+        }
+
+        /* ফুল স্ক্রিন কন্টেইনার */
+        .main-container {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.98);
+            color: var(--text-dark);
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* প্রিমিয়াম টপ হেডার */
+        .card-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 35px 20px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* লোগো কন্টেইনার */
+        .logo-container {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            background-image: var(--logo-url);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2.5px solid var(--accent);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+        }
+
+        .card-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .card-header p {
+            font-size: 13px;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* বডি কন্টেন্ট */
+        .card-body {
+            padding: 20px;
+            flex: 1;
+        }
+
+        /* প্রতিষ্ঠা ও ঠিকানা কার্ড গ্রিড */
+        .meta-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            padding: 15px 10px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .info-box i {
+            font-size: 20px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .info-box .title {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .info-box .value {
+            margin-top: 4px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* সেকশন টাইটেল */
+        .section-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 25px 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        /* লক্ষ্য তালিকা */
+        .goals-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 14px;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .goal-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .goal-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        /* রেসপনসিভ প্রোফাইল কার্ড */
+        .officer-profile-card {
+            background: #f0f4f8;
+            border: 1px solid #d0dbe5;
+            padding: 15px;
+            border-radius: 14px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* অফিসার অবতার সিস্টেম */
+        .officer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            background-image: var(--officer-img-url);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* ইমেজ ইউআরএল সেট থাকলে ভেতরের ফন্টঅসাম আইকনটি স্বয়ংক্রিয়ভাবে লুকিয়ে যাবে */
+        :root:not([style*="url('')"]) .officer-avatar i {
+            display: none;
+        }
+
+        .officer-details h3 {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .officer-details p {
+            font-size: 13px;
+            color: #b8860b;
+            font-weight: 700;
+        }
+
+        /* অ্যাকশন বাটনসমূহ */
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .c-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .c-btn .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .c-btn i {
+            font-size: 18px;
+        }
+
+        .btn-call { background: #2ecc71; }
+        .btn-call:hover { background: #27ae60; }
+
+        .btn-mail { background: #ea4335; }
+        .btn-mail:hover { background: #c53023; }
+
+        .btn-fb { background: #1877f2; }
+        .btn-fb:hover { background: #145dbf; }
+
+        .c-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ফুটার */
+        .card-footer {
+            background: #f8fafc;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px dashed #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .dev-tag {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    
+    <div class="card-header">
+        <div class="logo-container"></div>
+        <h1>অভিযাত্রিক যুব সংঘ মহেশখালী</h1>
+        <p>অরাজনৈতিক • অলাভজনক • সামাজিক ও শিক্ষামূলক</p>
+    </div>
+
+    <div class="card-body">
+        
+        <div class="meta-info">
+            <div class="info-box">
+                <i class="fa-solid fa-calendar-days"></i>
+                <div class="title">প্রতিষ্ঠিত</div>
+                <div class="value">২১/০২/২০২৫</div>
+            </div>
+            <div class="info-box">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="title">ঠিকানা</div>
+                <div class="value">কালারমারছড়া</div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-star"></i> আমাদের লক্ষ্য ও উদ্দেশ্য
+        </div>
+        <div class="goals-list">
+            <div class="goal-item">
+                <div class="goal-number">১</div>
+                <div class="goal-text">ছাত্র সমাজের নৈতিক ও শিক্ষার মান উন্নয়ন</div>
+            </div>
+            <div class="goal-item">
+                <div class="goal-number">২</div>
+                <div class="goal-text">অসহায় মানুষের পাশে দাঁড়ানো</div>
+            </div>
+            <div class="goal-item">
+                <div class="goal-number">৩</div>
+                <div class="goal-text">সামাজিক সচেতনতা ও কল্যাণ বৃদ্ধি</div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <i class="fa-solid fa-user-tie"></i> দায়িত্বপ্রাপ্ত কর্মকর্তা
+        </div>
+        <div class="officer-profile-card">
+            <div class="officer-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="officer-details">
+                <h3>হাফেজ মৌঃ আব্দুল্লাহ আল মাসুদ</h3>
+                <p>অর্থ সম্পাদক</p>
+            </div>
+        </div>
+
+        <div class="contact-buttons">
+            <a href="tel:+8801858344260" class="c-btn btn-call">
+                <div class="btn-content">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>কল করুন</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+            
+            <a href="mailto:Masudah573@gmail.com" class="c-btn btn-mail">
+                <div class="btn-content">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>ইমেইল পাঠান</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+
+            <a href="https://www.facebook.com/search/top/?q=Md%20Abdullah%20Al%20Masud" class="c-btn btn-fb" target="_blank">
+                <div class="btn-content">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>ফেসবুক আইডি</span>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="card-footer">
+        👨‍💻 Dev: <span class="dev-tag">Md Abu Hanifa</span><br>
+        © 2026 AJS App. সর্বস্বত্ব সংরক্ষিত।
+    </div>
+
+</div>
+
+</body>
+</html>
